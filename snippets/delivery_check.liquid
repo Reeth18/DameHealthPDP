@@ -1,0 +1,159 @@
+<style>
+  .delivery-checker {
+    background: #F7F1F6;
+    padding: 40px 0;
+  }
+
+  .delivery-title {
+    font-family: Gilroy-Bold;
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 30px;
+    letter-spacing: 0;
+    vertical-align: middle;
+    color: #6B1C6B;
+    margin: 0 0 10px;
+  }
+
+  .delivery-input-wrapper {
+    display: flex;
+    gap: 10px;
+  }
+
+  .delivery-input {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    border: 1px solid #6B1C6B;
+    border-radius: 30px;
+    padding: 15px 20px;
+  }
+
+  .delivery-input input {
+    border: none;
+    outline: none;
+    flex: 1;
+    background: unset;
+    padding-left: 10px;
+    font-family: Gilroy-Regular;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0;
+    vertical-align: middle;
+    color: #6B1C6B;
+  }
+
+  .submit-delivery {
+    border: 1px solid #6B1C6B;
+    background: transparent;
+    color: #6B1C6B;
+    border-radius: 30px;
+    padding: 10px 20px;
+    cursor: pointer;
+    min-width: 200px;
+    font-family: Gilroy-Bold;
+    font-size: 25px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+    vertical-align: middle;
+    text-transform: capitalize;
+  }
+
+  .submit-delivery:hover {
+    color: #F7F1F6;
+    background: #6B1C6B;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .icon img {
+    display: block;
+    width: 17px;
+    height: 20px;
+  }
+
+  @media(max-width: 989px) {
+    .delivery-checker {
+      padding: 30px 0;
+    }
+
+    .delivery-title,
+    .submit-delivery {
+      font-size: 20px;
+    }
+
+    .delivery-input input {
+      font-size: 16px;
+    }
+  }
+
+  @media(max-width: 749px) {
+    .delivery-checker {
+      padding: 20px 0;
+    }
+
+    .submit-delivery {
+      min-width: 100px;
+    }
+
+    .delivery-title,
+    .submit-delivery {
+      font-size: 15px;
+    }
+
+    .delivery-input input {
+      font-size: 13px;
+    }
+  }
+</style>
+
+<div class="delivery-checker">
+  <h3 class="delivery-title">Check Delivery Date</h3>
+
+  <div class="delivery-input-wrapper">
+    <div class="delivery-input">
+      <span class="icon"
+        ><img
+          src="https://cdn.shopify.com/s/files/1/0678/1586/6562/files/Location.svg?v=1776407460"
+          alt="Location"
+          width=""
+          height=""
+      ></span>
+      <input id="pincode" type="text" placeholder="Enter Your Pincode" maxlength="6">
+    </div>
+
+    <button id="checkDelivery" class="submit-delivery">Submit</button>
+  </div>
+
+  <div id="deliveryResult" class="hidden"></div>
+</div>
+
+<script>
+  document.getElementById('checkDelivery').addEventListener('click', () => {
+    const pincode = document.getElementById('pincode').value;
+
+    if (pincode.length !== 6) {
+      alert('Enter valid pincode');
+      return;
+    }
+
+    // Fake delivery logic
+    const date = new Date();
+    date.setDate(date.getDate() + 3);
+
+    const formatted = date.toLocaleDateString('en-IN', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'short',
+    });
+
+    document.getElementById(
+      'deliveryResult'
+    ).innerHTML = `<p><span style="color:green">Free delivery</span> | By ${formatted}</p>`;
+
+    document.getElementById('deliveryResult').classList.remove('hidden');
+  });
+</script>

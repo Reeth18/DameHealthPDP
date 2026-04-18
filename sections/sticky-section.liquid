@@ -1,0 +1,187 @@
+<style>
+.sticky-atc-dawn {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  z-index: 999;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+  border-top: 1px solid #eee;
+  transition: transform 0.3s ease;
+}
+
+.sticky-atc-top {
+  background: #7a2c6a;
+  color: #fff;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.sticky-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.customer-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.9;
+}
+
+.customer-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.sticky-atc-buttons {
+  padding: 10px 12px;
+}
+
+.sticky-atc-buttons .product-form__buttons {
+  display: flex;
+  gap: 10px;
+  margin: auto;
+}
+
+.sticky-atc-buttons button,
+.sticky-atc-buttons .shopify-payment-button {
+  flex: 1;
+}
+
+.sticky-atc-dawn span.jdgm-prev-badge__text {
+  color: #fff;
+}
+</style>
+
+{% if template.name == 'product' %}
+
+<div class="sticky-atc-dawn">
+  <div class="sticky-atc-top">
+    <div class="sticky-rating">
+      
+      {{ product.metafields.judgeme.badge }}
+
+      <span class="customer-count">
+
+        {% if section.settings.separator_text != blank %}
+          <span class="separator">{{ section.settings.separator_text }}</span>
+        {% endif %}
+
+        {% if section.settings.customer_icon != blank %}
+          <img 
+            src="{{ section.settings.customer_icon | image_url: width: 20 }}" 
+            alt="customers"
+            class="customer-icon"
+          >
+        {% endif %}
+
+        {% if section.settings.customer_text != blank %}
+          <span class="customer-text">
+            {{ section.settings.customer_text }}
+          </span>
+        {% endif %}
+
+      </span>
+
+    </div>
+  </div>
+
+  <div class="sticky-atc-buttons">
+    {% render 'buy-buttons',
+      block: section.blocks[0],
+      product: product,
+      product_form_id: 'sticky-product-form',
+      section_id: section.id
+    %}
+  </div>
+</div>
+
+<script>
+document.addEventListener("scroll", function () {
+  const sticky = document.querySelector(".sticky-atc-dawn");
+  const footer = document.querySelector("footer");
+
+  if (!sticky || !footer) return;
+
+  const footerRect = footer.getBoundingClientRect();
+  const windowHeight = window.innerHeight;
+
+  if (footerRect.top < windowHeight) {
+    sticky.style.transform = "translateY(100%)";
+  } else {
+    sticky.style.transform = "translateY(0)";
+  }
+});
+</script>
+
+<script>
+document.addEventListener("click", function (e) {
+  const btn = e.target.closest(".product-form__submit");
+  if (!btn) return;
+
+  // Add loading class
+  btn.classList.add("is-loading");
+
+  // Optional: remove after some time (fallback)
+  setTimeout(() => {
+    btn.classList.remove("is-loading");
+  }, 2000);
+});
+</script>
+
+{% endif %}
+
+{% schema %}
+{
+  "name": "Sticky Add to Cart",
+  "settings": [
+    {
+      "type": "text",
+      "id": "separator_text",
+      "label": "Separator (e.g. |)",
+      "default": "|"
+    },
+    {
+      "type": "image_picker",
+      "id": "customer_icon",
+      "label": "Customer Icon"
+    },
+    {
+      "type": "text",
+      "id": "customer_text",
+      "label": "Customer Text",
+      "default": "50K+ Customers"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "buy_buttons",
+      "name": "Buy Buttons",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "default": true,
+          "label": "Show dynamic checkout"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sticky Add to Cart",
+      "blocks": [
+        {
+          "type": "buy_buttons"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

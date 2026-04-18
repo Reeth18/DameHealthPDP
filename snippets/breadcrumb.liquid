@@ -1,0 +1,30 @@
+<nav class="breadcrumb" role="navigation" aria-label="breadcrumbs">
+  <a href="{{ routes.root_url }}">Home</a>
+
+  {% if template.name == 'product' %}
+    {% if collection %}
+      <span>></span>
+      <a href="{{ collection.url }}">{{ collection.title }}</a>
+    {% endif %}
+    <span>></span>
+    <span class="title-name-type">{{ product.title | split: ' - ' | first }}</span>
+
+  {% elsif template.name == 'collection' %}
+    <span>></span>
+    <span class="title-name-type">{{ collection.title }}</span>
+
+  {% elsif template.name == 'page' %}
+    <span>></span>
+    <span class="title-name-type">{{ page.title }}</span>
+
+  {% elsif template.name == 'blog' %}
+    <span>></span>
+    <span class="title-name-type">{{ blog.title }}</span>
+
+  {% elsif template.name == 'article' %}
+    <span>></span>
+    <a href="{{ blog.url }}">{{ blog.title }}</a>
+    <span>></span>
+    <span class="title-name-type">{{ article.title }}</span>
+  {% endif %}
+</nav>
